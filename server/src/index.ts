@@ -23,9 +23,16 @@ const apiLimiter = rateLimit({
   },
 });
 
-app.get('/health', (_req, res) => {
-  res.json({ status: 'ok' });
-});
+const healthHandler: express.RequestHandler = (_req, res) => {
+  res.json({
+    status: 'ok',
+    uptime: Math.floor(process.uptime()),
+    timestamp: new Date().toISOString(),
+  });
+};
+
+app.get('/health', healthHandler);
+app.get('/api/health', healthHandler);
 
 app.use('/api', apiLimiter, videosRouter);
 app.use(videoErrorHandler);
