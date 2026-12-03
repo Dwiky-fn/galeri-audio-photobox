@@ -6,6 +6,9 @@ import videosRouter, { videoErrorHandler } from './routes/videos';
 
 const app = express();
 
+// Trust the first reverse proxy hop (e.g. Railway, Render, Vercel) so req.ip and express-rate-limit work properly
+app.set('trust proxy', 1);
+
 app.use(
   cors({
     origin: env.clientOrigin,
